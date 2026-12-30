@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZEPP STORE</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ background:#080d19;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+
+nav{
+ padding:18px 22px;
+ background:#101827;
+ border-bottom:1px solid #278aff;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+
+.logo{
+ font-size:24px;
+ color:#39aaff;
+ font-weight:bold;
+}
+
+.menu-btn{
+ font-size:28px;
+ cursor:pointer;
+}
+
+#overlay{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#0009;
+ z-index:999;
+}
+
+#sidebar{
+ position:fixed;
+ top:0;
+ left:-310px;
+ width:290px;
+ max-width:85%;
+ height:100%;
+ background:white;
+ color:#222;
+ z-index:1000;
+ padding:20px;
+ transition:.3s;
+}
+
+#sidebar.active{left:0}
+
+.menu-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ border-bottom:1px solid #ddd;
+}
+
+.menu-header h2{color:#087bff}
+
+.close-btn{
+ width:40px;
+ background:#eee;
+ color:#111;
+}
+
+.menu-title{
+ margin-top:30px;
+ font-weight:bold;
+}
+
+.menu-item{
+ padding:18px 10px;
+ border-bottom:1px solid #ddd;
+}
+
+.banner{
+ margin:25px auto;
+ max-width:1000px;
+ padding:40px 10px;
+ text-align:center;
+ border-radius:18px;
+ background:linear-gradient(120deg,#001b50,#087bff,#111827);
+ background-size:300% 300%;
+ animation:gerak 5s infinite;
+}
+
+@keyframes gerak{
+ 50%{background-position:100% 50%}
+}
+
+.banner h1{
+ font-size:40px;
+ text-shadow:0 0 15px cyan;
+}
+
+.intro{
+ padding:15px 22px;
+ max-width:1000px;
+ margin:auto;
+}
+
+span{color:#39aaff}
+
+.card{
+ width:calc(100% - 36px);
+ max-width:650px;
+ margin:20px auto;
+ padding:25px;
+ background:#121d30;
+ border:1px solid #29466d;
+ border-radius:15px;
+ text-align:center;
+}
+
+.login-page{
+ background:white;
+ color:#111;
+}
+
+.login-page h1{font-size:40px}
+.login-page p{color:#777}
+
+input{
+ width:100%;
+ padding:15px;
+ margin:9px 0;
+ border:1px solid #ddd;
+ border-radius:10px;
+ font-size:16px;
+ background:white;
+ color:#111;
+}
+
+button{
+ width:100%;
+ padding:15px;
+ margin-top:10px;
+ background:linear-gradient(90deg,#087bff,#35baff);
+ border:0;
+ border-radius:10px;
+ color:white;
+ font-weight:bold;
+ font-size:16px;
+ cursor:pointer;
+}
+
+.google-btn{
+ background:white;
+ color:#111;
+ border:1px solid #ddd;
+ font-size:18px;
+}
+
+.google-logo{
+ color:#db4437;
+ font-size:24px;
+ margin-right:12px;
+}
+
+.switch{
+ background:transparent;
+ color:#258bff;
+}
+
+.product{
+ margin:15px 0;
+ padding:18px;
+ background:#0a1527;
+ border-radius:12px;
+ border:1px solid #29466d;
+}
+
+.price{
+ color:#50bdff;
+ font-size:21px;
+ font-weight:bold;
+}
+
+#shop,#pembayaran{display:none}
+
+#qris{
+ width:100%;
+ max-width:330px;
+ border-radius:12px;
+}
+
+.footer{
+ text-align:center;
+ padding:25px;
+ color:#8496ae;
+}
+
+/* CHAT BUTTON */
+#chatButton{
+ position:fixed;
+ bottom:25px;
+ left:20px;
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ background:white;
+ color:#111;
+ border:1px solid #ddd;
+ font-size:35px;
+ z-index:900;
+ box-shadow:0 4px 15px #0005;
+}
+
+/* CHAT GLOBAL */
+#chatWindow{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#ededed;
+ color:#222;
+ z-index:2000;
+}
+
+.chat-header{
+ height:85px;
+ background:white;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ padding:10px;
+ border-bottom:1px solid #ddd;
+}
+
+.chat-header button{
+ width:45px;
+ background:white;
+ color:#111;
+ font-size:24px;
+}
+
+.chat-info{
+ flex:1;
+ padding-left:10px;
+}
+
+.chat-info b{
+ font-size:20px;
+}
+
+.online{
+ color:#159c68;
+ font-size:14px;
+ margin-top:5px;
+}
+
+#chatMessages{
+ height:calc(100% - 155px);
+ overflow-y:auto;
+ padding:15px;
+ background:#ededed;
+}
+
+.welcome-chat{
+ background:white;
+ padding:15px;
+ border-radius:12px;
+ margin:10px 0;
+}
+
+.message{
+ background:white;
+ padding:12px;
+ border-radius:12px;
+ margin:10px 0;
+ max-width:85%;
+ overflow-wrap:anywhere;
+}
+
+.message b{
+ color:#168c69;
+ display:block;
+ margin-bottom:5px;
+}
+
+.chat-input{
+ position:absolute;
+ bottom:0;
+ left:0;
+ width:100%;
+ display:flex;
+ gap:8px;
+ padding:10px;
+ background:white;
+ align-items:center;
+}
+
+.chat-input input{
+ flex:1;
+ min-width:0;
+ margin:0;
+ border-radius:30px;
+ background:#f5f5f5;
+}
+
+.chat-input button{
+ width:55px;
+ height:50px;
+ margin:0;
+ border-radius:50%;
+}
+
+@media(min-width:768px){
+ .banner h1{font-size:48px}
+ .card{padding:35px}
+ #chatWindow{
+  left:auto;
+  width:450px;
+  max-width:100%;
+  border-left:1px solid #ddd;
+ }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+ <div class="logo">ZEPP STORE</div>
+ <div class="menu-btn" onclick="bukaMenu()">☰</div>
+</nav>
+
+<div id="overlay" onclick="tutupMenu()"></div>
+
+<div id="sidebar">
+ <div class="menu-header">
+  <h2>ZEPP STORE</h2>
+  <button class="close-btn" onclick="tutupMenu()">✕</button>
+ </div>
+
+ <div class="menu-title">INFORMASI</div>
+ <div class="menu-item">☰ &nbsp; Cara Kerja</div>
+ <div class="menu-item">👑 &nbsp; Owner : zepp</div>
+ <div class="menu-item">🛡️ &nbsp; Admin : dim</div>
+</div>
+
+<div class="banner">
+ <h1>ZEPP STORE</h1>
+ <p>WELCOME TO MY STORE</p>
+ <p>JUAL BELI AKUN FREE FIRE</p>
+</div>
+
+<!-- LOGIN -->
+<div id="loginPage" class="card login-page">
+
+ <h1>Masuk</h1>
+ <p>Masuk dengan email atau akun Google.</p>
+
+ <button class="google-btn" onclick="loginGoogle()">
+  <span class="google-logo">G</span>
+  Lanjutkan dengan Google
+ </button>
+
+ <p>atau gunakan email dan password</p>
+
+ <input id="email" type="email" placeholder="Email">
+ <input id="password" type="password" placeholder="Password">
+
+ <button onclick="loginEmail()" id="loginBtn">MASUK</button>
+
+ <button class="switch" onclick="daftarEmail()" id="registerBtn">
+  Belum punya akun? Daftar
+ </button>
+
+ <p id="message"></p>
+</div>
+
+<!-- TOKO -->
+<div id="shop">
+
+ <div class="intro">
+  <h2>SELAMAT DATANG DI <span>ZEPP STORE</span></h2>
+  <p>Pilih akun Free Fire yang kamu inginkan!</p>
+ </div>
+
+ <div class="card">
+  <h2>🔥 KATALOG AKUN FF 🔥</h2>
+
+  <div class="product">
+   <h3>AKUN FF 01</h3>
+   <p>Bundle keren dan koleksi skin</p>
+   <p class="price">Rp150.000</p>
+   <button onclick="beli('AKUN FF 01','Rp150.000')">BELI SEKARANG</button>
+  </div>
+
+  <div class="product">
+   <h3>AKUN FF 02</h3>
+   <p>Koleksi karakter dan skin</p>
+   <p class="price">Rp200.000</p>
+   <button onclick="beli('AKUN FF 02','Rp200.000')">BELI SEKARANG</button>
+  </div>
+
+  <div class="product">
+   <h3>AKUN FF 03</h3>
+   <p>Koleksi bundle spesial</p>
+   <p class="price">Rp300.000</p>
+   <button onclick="beli('AKUN FF 03','Rp300.000')">BELI SEKARANG</button>
+  </div>
+
+  <button onclick="logout()">LOGOUT</button>
+ </div>
+</div>
+
+<!-- QRIS -->
+<div id="pembayaran">
+ <div class="card">
+  <h2>PEMBAYARAN QRIS</h2>
+  <p>ZEPP STORE</p>
+
+  <h3 id="namaProduk"></h3>
+  <h2 class="price" id="hargaProduk"></h2>
+
+  <img id="qris" src="1000089568.jpg"
+  alt="QRIS ZEPP STORE">
+
+  <p>Scan QRIS menggunakan aplikasi pembayaran.</p>
+  <p>Periksa nama merchant dan nominal sebelum membayar.</p>
+
+  <button onclick="konfirmasi()">KONFIRMASI VIA WHATSAPP</button>
+  <button class="switch" onclick="kembali()">KEMBALI KE TOKO</button>
+ </div>
+</div>
+
+<!-- IKON CHAT KIRI BAWAH -->
+<button id="chatButton" onclick="openChat()">▢</button>
+
+<!-- CHAT GLOBAL -->
+<div id="chatWindow">
+
+ <div class="chat-header">
+  <button onclick="closeChat()">‹</button>
+
+  <div class="chat-info">
+   <b>▢ Chat Global</b>
+   <div class="online">● Online</div>
+  </div>
+
+  <button onclick="closeChat()">✕</button>
+ </div>
+
+ <div id="chatMessages">
+  <div class="welcome-chat">
+   <b>ZEPP STORE</b>
+   Selamat datang di Chat Global!
+   Silakan ngobrol dengan pengunjung lainnya.
+  </div>
+ </div>
+
+ <div class="chat-input">
+  <input id="chatText" placeholder="Ketik pesan..." maxlength="500">
+  <button onclick="sendChat()">➤</button>
+ </div>
+
+</div>
+
+<div class="footer">
+ © 2026 ZEPP STORE | All Rights Reserved
+</div>
+
+<script>
+let daftar=false;
+let produk="";
+let harga="";
+
+function bukaMenu(){
+ document.getElementById("sidebar").classList.add("active");
+ document.getElementById("overlay").style.display="block";
+}
+
+function tutupMenu(){
+ document.getElementById("sidebar").classList.remove("active");
+ document.getElementById("overlay").style.display="none";
+}
+
+function daftarEmail(){
+ daftar=!daftar;
+
+ document.getElementById("loginBtn").innerText=
+ daftar?"DAFTAR":"MASUK";
+
+ document.getElementById("registerBtn").innerText=
+ daftar?"Sudah punya akun? Masuk":"Belum punya akun? Daftar";
+
+ document.getElementById("message").innerText="";
+}
+
+function loginEmail(){
+ alert("Hubungkan Firebase Authentication untuk mengaktifkan login email.");
+}
+
+function loginGoogle(){
+ alert("Hubungkan Firebase Google Authentication untuk mengaktifkan login Google.");
+}
+
+function beli(nama,h){
+ produk=nama;
+ harga=h;
+
+ document.getElementById("namaProduk").innerText=nama;
+ document.getElementById("hargaProduk").innerText=h;
+
+ document.getElementById("shop").style.display="none";
+ document.getElementById("pembayaran").style.display="block";
+ window.scrollTo(0,0);
+}
+
+function konfirmasi(){
+ let pesan="Halo admin ZEPP STORE, saya ingin konfirmasi pesanan: "+
+ produk+" - "+harga+". Mohon cek pembayaran saya.";
+
+ window.open(
+ "https://wa.me/62895622611329?text="+encodeURIComponent(pesan),
+ "_blank"
+ );
+}
+
+function kembali(){
+ document.getElementById("pembayaran").style.display="none";
+ document.getElementById("shop").style.display="block";
+}
+
+function logout(){
+ document.getElementById("shop").style.display="none";
+ document.getElementById("loginPage").style.display="block";
+}
+
+function openChat(){
+ document.getElementById("chatWindow").style.display="block";
+}
+
+function closeChat(){
+ document.getElementById("chatWindow").style.display="none";
+}
+
+function sendChat(){
+ const input=document.getElementById("chatText");
+ const text=input.value.trim();
+
+ if(!text)return;
+
+ const msg=document.createElement("div");
+ msg.className="message";
+
+ const name=document.createElement("b");
+ name.textContent="Pengunjung";
+
+ const content=document.createElement("span");
+ content.style.color="#222";
+ content.textContent=text;
+
+ msg.appendChild(name);
+ msg.appendChild(content);
+
+ const area=document.getElementById("chatMessages");
+ area.appendChild(msg);
+
+ input.value="";
+ area.scrollTop=area.scrollHeight;
+}
+
+document.getElementById("chatText").addEventListener("keydown",function(e){
+ if(e.key==="Enter")sendChat();
+});
+</script>
+
+</body>
+</html>
